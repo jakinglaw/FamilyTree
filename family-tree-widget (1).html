@@ -56,6 +56,24 @@
   h1 .flourish { color: var(--gold); font-style: italic; font-weight: 500; }
   .subtitle { font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
 
+  /* collapsible controls (reclaim vertical space for scrolling the tree) */
+  .hdr-toggle { margin-left: auto; font-size: 12px; padding: 4px 11px; align-self: center; }
+  header.collapsed { padding-bottom: 8px; }
+  header.collapsed .controls,
+  header.collapsed .result,
+  header.collapsed .filterbar,
+  header.collapsed .legend { display: none; }
+  /* small numeric inputs for generation depth */
+  input[type="number"], input[type="text"] {
+    font-family: "Spectral", serif; font-size: 13px; color: var(--ink);
+    background: var(--node-bg); border: 1px solid var(--node-border);
+    border-radius: 3px; padding: 6px 8px;
+  }
+  input[type="number"]:focus, input[type="text"]:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .numin { width: 48px; min-width: 0; padding: 5px 4px; text-align: center; }
+  .mini { display: inline-flex; align-items: center; gap: 4px; font-size: 11px;
+          color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-weight: 500; }
+
   .controls {
     margin-top: 10px; display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end;
   }
@@ -151,6 +169,69 @@
   .legend-cap { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--ink-soft); font-weight: 600; }
   .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-soft); }
   .legend-swatch { width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(44,34,24,.22); display: inline-block; }
+
+  /* ex-spouse marriage line (dotted, muted) + label */
+  .marr.exlink { stroke-dasharray: 2 4; stroke: #9a7b53; opacity: .9; }
+  .exlabel { font-family: "Spectral", serif; font-style: italic; fill: #9a7b53; }
+  /* per-person id + notes marker on chips */
+  .idtag { font-family: "Spectral", serif; fill: var(--ink-soft); opacity: .75; }
+  .notemark { fill: var(--gold); }
+  /* transient focus flash */
+  @keyframes flashPulse { 0%,100% { stroke-width: 1.2; } 35% { stroke: var(--gold); stroke-width: 4; } }
+  .node-g.flash .node-box { animation: flashPulse 1.4s ease-in-out 2; }
+
+  /* search box + results */
+  .searchwrap { position: relative; }
+  #searchBox { min-width: 190px; }
+  .search-results {
+    position: absolute; z-index: 30; top: 100%; left: 0; right: 0; margin-top: 3px;
+    background: var(--node-bg); border: 1px solid var(--node-border); border-radius: 4px;
+    box-shadow: 0 6px 18px var(--shadow); max-height: 260px; overflow-y: auto; display: none;
+  }
+  .search-results.show { display: block; }
+  .search-results .sr {
+    padding: 6px 10px; cursor: pointer; font-size: 13px; border-bottom: 1px solid rgba(122,102,72,.12);
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+  }
+  .search-results .sr:hover, .search-results .sr.active { background: var(--node-bg-2); }
+  .search-results .sr .sid { color: var(--ink-soft); font-size: 11px; white-space: nowrap; }
+  .search-results .none { padding: 8px 10px; color: var(--ink-soft); font-style: italic; font-size: 12.5px; }
+
+  /* toggle button (on/off) */
+  button.toggle.on { background: var(--oxblood); color: #f6ecd8; border-color: #5e2020; }
+
+  /* person detail / notes panel */
+  .detail {
+    position: absolute; top: 0; right: 0; height: 100%; width: 320px; max-width: 86%;
+    background: linear-gradient(180deg,#fbf5e6,#f4ead2); border-left: 2px solid var(--line-soft);
+    box-shadow: -6px 0 22px var(--shadow); transform: translateX(102%); transition: transform .22s ease;
+    display: flex; flex-direction: column; z-index: 40;
+  }
+  .detail.show { transform: translateX(0); }
+  .detail header {
+    flex: 0 0 auto; border: none; border-bottom: 2px double var(--line-soft); padding: 12px 14px 10px;
+    background: transparent; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .detail h2 { font-family: "Cormorant Garamond", serif; margin: 0; font-size: 21px; line-height: 1.15; color: var(--ink); }
+  .detail .sub { font-size: 12px; color: var(--ink-soft); font-style: italic; margin-top: 2px; }
+  .detail .closeX {
+    border: none; background: transparent; font-size: 20px; line-height: 1; cursor: pointer;
+    color: var(--ink-soft); padding: 2px 4px;
+  }
+  .detail .body { flex: 1 1 auto; overflow-y: auto; padding: 12px 14px 16px; font-size: 13.5px; }
+  .detail .row { margin: 0 0 9px; line-height: 1.45; }
+  .detail .row .k { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-soft); font-weight: 600; display: block; }
+  .detail .row .v { color: var(--ink); }
+  .detail .relbtns { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+  .detail .relbtns button { font-size: 12px; padding: 5px 8px; }
+  .detail textarea {
+    width: 100%; min-height: 120px; resize: vertical; font-family: "Spectral", serif; font-size: 13px;
+    color: var(--ink); background: var(--node-bg); border: 1px solid var(--node-border); border-radius: 4px;
+    padding: 8px; box-sizing: border-box;
+  }
+  .detail .saverow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .detail .savestate { font-size: 12px; color: var(--ink-soft); font-style: italic; }
+  .detail .pid { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -158,6 +239,7 @@
   <div class="title-row">
     <h1>Family&nbsp;Tree <span class="flourish">&amp; Kinship</span></h1>
     <span class="subtitle" id="countNote"></span>
+    <button class="hdr-toggle" id="toggleControls" type="button" title="Collapse or expand the controls">Hide controls ▲</button>
   </div>
   <div class="controls">
     <div class="ctl-group">
@@ -171,15 +253,43 @@
       </div>
     </div>
     <div class="ctl-group">
-      <label>Branch filter</label>
+      <label>Find person</label>
+      <div class="ctl-line searchwrap">
+        <input id="searchBox" type="text" placeholder="Search name or ID…" autocomplete="off" spellcheck="false">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <label>Branch filter (by lineage)</label>
       <div class="ctl-line">
         <select id="focusSel" title="Focus individual"></select>
         <span class="seg" role="group" aria-label="Branch side">
           <button id="sidePat" class="active" type="button" title="Father's parents' line">Paternal</button>
           <button id="sideMat" type="button" title="Mother's parents' line">Maternal</button>
         </span>
+        <label class="mini" title="How many generations above the focus person to use as the branch root">Back
+          <input id="branchUp" class="numin" type="number" min="1" max="20" step="1" value="2"></label>
+        <label class="mini" title="How many generations below the focus person to display">Fwd
+          <input id="branchDown" class="numin" type="number" min="0" max="20" step="1" value="1"></label>
         <button class="primary" id="applyFilter">Show branch</button>
         <button id="clearFilter" title="Show the whole tree">Full tree</button>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <label>Family branch (by column)</label>
+      <div class="ctl-line">
+        <select id="branchSel" title="Show only people in this family branch"></select>
+        <button id="clearBranchSel" title="Show all branches">All</button>
+      </div>
+    </div>
+    <div class="ctl-group">
+      <label>View</label>
+      <div class="ctl-line">
+        <button id="hideOrphans" class="toggle" type="button" title="Hide people not linked to anyone">Hide unlinked</button>
+        <span class="seg" role="group" aria-label="Row layout">
+          <button id="rowGen" type="button" title="Rows by generation depth">By generation</button>
+          <button id="rowYear" class="active" type="button" title="Rows aligned by birth year">By birth year</button>
+        </span>
       </div>
     </div>
     <div class="ctl-group">
@@ -210,6 +320,16 @@
     <button id="zoomFit" title="Fit to screen">Fit</button>
     <button id="zoomIn" title="Zoom in">+</button>
   </div>
+  <aside class="detail" id="detail" aria-label="Person details">
+    <header>
+      <div>
+        <h2></h2>
+        <div class="sub"></div>
+      </div>
+      <button class="closeX" id="detailClose" title="Close">&times;</button>
+    </header>
+    <div class="body"></div>
+  </aside>
 </div>
 
 <script>
@@ -231,6 +351,10 @@ const COLS = [
   { name: "Father",     title: "Father (ref or name)",type: "Any",  optional: true },
   { name: "Mother",     title: "Mother (ref or name)",type: "Any",  optional: true },
   { name: "Spouses",    title: "Spouse(s) (ref/name)",type: "Any",  optional: true },
+  { name: "ExSpouses",  title: "Ex-spouse(s) (ref/name)",type: "Any",optional: true },
+  { name: "PersonID",   title: "Unique ID (opt.)",    type: "Any",  optional: true },
+  { name: "Notes",      title: "Genealogy notes (opt.)",type: "Text",optional: true },
+  { name: "Branch",     title: "Family branch (opt.)", type: "Any",  optional: true },
 ];
 
 /* generation cohorts (birth-year ranges) + soft parchment-friendly tints */
@@ -280,13 +404,32 @@ let selA = null, selB = null;
 let view = { scale: 1, tx: 0, ty: 0 };
 let contentBounds = { w: 1000, h: 600 };
 
+/* ---- sixth-round feature state ---- */
+let HIDE_ORPHANS = false;        // hide people not linked to anyone
+let ALIGN_YEAR  = true;          // rows aligned by (estimated) birth year vs. by generation depth
+let BRANCH_SEL  = null;          // null = all; else show only people whose Branch column == this
+let branchUp    = 2;             // lineage filter: generations above focus to use as branch root
+let branchDown  = 1;             // lineage filter: generations below focus to display
+let HIDDEN = new Set();          // ids hidden this render (orphans)
+let gristMappings = null;        // raw column-id mappings from Grist (for note write-back)
+let NOTES_LOCAL = new Map();     // in-memory notes fallback (id -> text)
+let YEAR_EST = new Map();        // id -> estimated birth year (filled from relatives)
+let YEAR_MIN = 0;
+const GEN_YEARS = 28;            // assumed years between generations when estimating
+const PX_PER_YEAR = 5;           // vertical pixels per year in birth-year mode
+const MIN_GEN_GAP = NODE_H + 30; // never let a child sit less than this below a parent
+let detailId = null;             // person whose detail panel is open
+
 /* ============================================================
    GRIST WIRING
    ============================================================ */
 function initGrist() {
   if (typeof grist === "undefined") { loadSample(); return; }
-  grist.ready({ columns: COLS, requiredAccess: "read table" });
+  // "full" lets us write Notes back to the table; if the user only grants read,
+  // grist still works and note edits fall back to local storage.
+  grist.ready({ columns: COLS, requiredAccess: "full" });
   grist.onRecords((records, mappings) => {
+    gristMappings = mappings || gristMappings;
     const mapped = records.map(r => {
       const m = grist.mapColumnNames(r) || {};
       m.id = r.id;
@@ -328,21 +471,29 @@ function buildModel(rows) {
       college: clean(r.College),
       gender: genderOf(r.Gender),
       generation: clean(r.Generation),
+      personId: clean(r.PersonID),
+      notes: clean(r.Notes),
+      branch: clean(r.Branch),
       _rawFather: r.Father,
       _rawMother: r.Mother,
       _rawSpouses: r.Spouses,
-      fatherId: null, motherId: null, spouseIds: [],
+      _rawEx: r.ExSpouses,
+      fatherId: null, motherId: null, spouseIds: [], exSpouseIds: [],
     };
+    // overlay a locally-saved note when the table has none (or no write access)
+    if (!p.notes) { const ln = readLocalNote(p.id); if (ln) p.notes = ln; }
     PEOPLE.push(p);
     byId.set(p.id, p);
   }
   // name index for text-based references
   const nameIndex = new Map();           // "first last" -> [ids]
   const firstIndex = new Map();          // "first" -> [ids]
+  const pidIndex = new Map();            // user PersonID code -> [ids]
   for (const p of PEOPLE) {
     pushIdx(nameIndex, norm(shortName(p)), p.id);
     pushIdx(nameIndex, norm([p.first, p.middle, p.last].filter(Boolean).join(" ")), p.id);
     if (p.first) pushIdx(firstIndex, norm(p.first), p.id);
+    if (p.personId) pushIdx(pidIndex, norm(p.personId), p.id);
   }
   const resolveOne = (val) => {
     if (val == null || val === "" || val === 0) return null;
@@ -351,7 +502,9 @@ function buildModel(rows) {
       const t = val.trim();
       if (t === "") return null;
       if (/^\d+$/.test(t) && byId.has(Number(t))) return Number(t);
-      let hit = nameIndex.get(norm(t));
+      let hit = pidIndex.get(norm(t));                 // match a user-supplied unique ID first
+      if (hit && hit.length === 1) return hit[0];
+      hit = nameIndex.get(norm(t));
       if (hit && hit.length) return hit[0];
       hit = firstIndex.get(norm(t));
       if (hit && hit.length === 1) return hit[0];
@@ -379,12 +532,17 @@ function buildModel(rows) {
     p.fatherId = resolveOne(p._rawFather);
     p.motherId = resolveOne(p._rawMother);
     p.spouseIds = resolveList(p._rawSpouses);
+    p.exSpouseIds = resolveList(p._rawEx);
   }
   // make spouse links symmetric + add co-parents as partners
   for (const p of PEOPLE) {
     for (const sid of p.spouseIds) {
       const s = byId.get(sid);
       if (s && !s.spouseIds.includes(p.id)) s.spouseIds.push(p.id);
+    }
+    for (const xid of p.exSpouseIds) {
+      const x = byId.get(xid);
+      if (x && !x.exSpouseIds.includes(p.id)) x.exSpouseIds.push(p.id);
     }
   }
   for (const p of PEOPLE) {
@@ -424,6 +582,36 @@ function partnersOf(id) {
   const p = byId.get(id);
   return p ? p.spouseIds.slice() : [];
 }
+// current spouses + ex-spouses (used for layout adjacency and year estimates)
+function allPartnersOf(id) {
+  const p = byId.get(id); if (!p) return [];
+  const out = p.spouseIds.slice();
+  for (const x of p.exSpouseIds) if (!out.includes(x)) out.push(x);
+  return out;
+}
+function isEx(a, b) {
+  const pa = byId.get(a), pb = byId.get(b);
+  return !!((pa && pa.exSpouseIds.includes(b)) || (pb && pb.exSpouseIds.includes(a)));
+}
+// "orphan" = a recorded person with no parent, child, spouse or ex-spouse link
+function isOrphan(p) {
+  if (!p) return false;
+  if (p.fatherId != null || p.motherId != null) return false;
+  if (p.spouseIds.length || p.exSpouseIds.length) return false;
+  if (childrenOf(p.id).length) return false;
+  return true;
+}
+
+/* ---- locally-stored notes (fallback when Grist write access is absent) ---- */
+function noteKey(id) { return "ftw-notes-" + id; }
+function readLocalNote(id) {
+  try { const v = localStorage.getItem(noteKey(id)); if (v != null) return v; } catch (e) {}
+  return NOTES_LOCAL.has(id) ? NOTES_LOCAL.get(id) : "";
+}
+function writeLocalNote(id, text) {
+  try { localStorage.setItem(noteKey(id), text); return; } catch (e) {}
+  NOTES_LOCAL.set(id, text);
+}
 
 /* ============================================================
    LAYOUT  (measure widths post-order, then assign positions)
@@ -433,10 +621,21 @@ function computeLayout() {
   GHOSTS = [];
   if (!PEOPLE.length) { contentBounds = { w: 200, h: 100 }; return; }
 
-  // ---- visibility (branch filter) ----
+  estimateYears();   // fill YEAR_EST / YEAR_MIN for birth-year row alignment
+
+  // ---- orphans (unlinked people) ----
+  HIDDEN = new Set();
+  if (HIDE_ORPHANS) for (const p of PEOPLE) if (isOrphan(p)) HIDDEN.add(p.id);
+
+  // ---- visibility (branch filter + orphan hide) ----
   const visible = FILTER ? FILTER.visible : null;   // null => everyone visible
   const descSet = FILTER ? FILTER.descSet : null;   // blood descendants of the branch root
-  const isVisible = (id) => !visible || visible.has(id);
+  const branchOk = (id) => {                        // Branch-column filter
+    if (!BRANCH_SEL) return true;
+    const p = byId.get(id);
+    return !!p && norm(p.branch) === norm(BRANCH_SEL);
+  };
+  const isVisible = (id) => (!visible || visible.has(id)) && !HIDDEN.has(id) && branchOk(id);
   const vKids = (id) => childrenOf(id).filter(isVisible);
   // a person has a "home" (their own slot under parents) if a parent is visible
   function hasHome(id) {
@@ -472,9 +671,9 @@ function computeLayout() {
     }
     const coParents = [...tally.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
     for (const c of coParents) if (isConsumable(c)) return c;            // 1: available co-parent
-    for (const s of partnersOf(anchorId)) if (isConsumable(s)) return s; // 2: available spouse
+    for (const s of allPartnersOf(anchorId)) if (isConsumable(s)) return s; // 2: available spouse/ex
     if (coParents.length) return coParents[0];                          // 3: co-parent (ghost)
-    for (const s of partnersOf(anchorId)) if (s !== anchorId && isVisible(s)) return s; // 4: spouse (ghost)
+    for (const s of allPartnersOf(anchorId)) if (s !== anchorId && isVisible(s)) return s; // 4: spouse/ex (ghost)
     return null;
   }
 
@@ -521,35 +720,50 @@ function computeLayout() {
     return f.width;
   }
 
-  // ---- assign x positions ----
-  function assign(f, left, depth) {
-    f.y = depth * GEN_H;
+  // ---- assign x positions + depth only (y is decided later) ----
+  function assignX(f, left, depth) {
+    f.depth = depth;
     if (!f.childFams.length) {
       f.center = left + f.width / 2;
     } else {
       const childrenWidth = f.childFams.reduce((s, c, i) => s + c.width + (i ? SIB_GAP : 0), 0);
       let cx = left + (f.width - childrenWidth) / 2;
-      for (const cf of f.childFams) { assign(cf, cx, depth + 1); cx += cf.width + SIB_GAP; }
+      for (const cf of f.childFams) { assignX(cf, cx, depth + 1); cx += cf.width + SIB_GAP; }
       const a = f.childFams[0].anchorCenter;
       const b = f.childFams[f.childFams.length - 1].anchorCenter;
       f.center = (a + b) / 2;
     }
-    // place the parent box(es) around f.center (the couple's midpoint)
+    // x of the parent box(es) around f.center (the couple's midpoint)
     if (f.spouseId != null) {
-      const ax = f.center - COUPLE_GAP / 2 - NODE_W;
-      const sx = f.center + COUPLE_GAP / 2;
-      setPos(f.anchorId, ax, f.y);
-      f.anchorX = ax; f.spouseX = sx;
-      if (f.spouseGhost) GHOSTS.push({ refId: f.spouseId, x: sx, y: f.y });
-      else setPos(f.spouseId, sx, f.y);
-      f.anchorCenter = ax + NODE_W / 2;
-      f.spouseCenter = sx + NODE_W / 2;
+      f.anchorX = f.center - COUPLE_GAP / 2 - NODE_W;
+      f.spouseX = f.center + COUPLE_GAP / 2;
+      f.anchorCenter = f.anchorX + NODE_W / 2;
+      f.spouseCenter = f.spouseX + NODE_W / 2;
     } else {
-      const ax = f.center - NODE_W / 2;
-      setPos(f.anchorId, ax, f.y);
-      f.anchorX = ax;
+      f.anchorX = f.center - NODE_W / 2;
       f.anchorCenter = f.center;
     }
+  }
+
+  // ---- decide y per family, then commit node positions ----
+  // generation mode: y = depth * GEN_H.  birth-year mode: y from the estimated
+  // birth year, but never above (parentY + MIN_GEN_GAP) so parents stay on top.
+  function placeY(f, parentY) {
+    let y;
+    if (ALIGN_YEAR) {
+      const yy = yearY(f.anchorId);
+      if (yy != null) y = (parentY == null) ? yy : Math.max(yy, parentY + MIN_GEN_GAP);
+      else y = (parentY == null) ? f.depth * GEN_H : parentY + Math.max(GEN_H, GEN_YEARS * PX_PER_YEAR);
+    } else {
+      y = f.depth * GEN_H;
+    }
+    f.y = y;
+    setPos(f.anchorId, f.anchorX, y);
+    if (f.spouseId != null) {
+      if (f.spouseGhost) GHOSTS.push({ refId: f.spouseId, x: f.spouseX, y });
+      else setPos(f.spouseId, f.spouseX, y);
+    }
+    for (const cf of f.childFams) placeY(cf, y);
   }
   function setPos(id, x, y) { if (!nodePos.has(id)) nodePos.set(id, { x, y }); }
 
@@ -557,7 +771,8 @@ function computeLayout() {
   CONNECTORS = [];
   for (const f of forest) {
     measure(f);
-    assign(f, cursor, 0);
+    assignX(f, cursor, 0);
+    placeY(f, null);
     collectConnectors(f);
     cursor += f.width + ROOT_GAP;
   }
@@ -581,10 +796,12 @@ function computeLayout() {
 let CONNECTORS = [];
 function collectConnectors(f) {
   if (f.childFams.length) {
-    const childY = (f.childFams[0].y);
-    const barY = childY - V_GAP * 0.5;
-    const dropX = f.center;
+    const childYs = f.childFams.map(c => c.y);
+    const topChildY = Math.min(...childYs);
     const dropFromY = f.spouseId != null ? (f.y + NODE_H / 2) : (f.y + NODE_H);
+    // bar sits just above the highest child, but always below the parent box
+    const barY = Math.max(dropFromY + 10, topChildY - V_GAP * 0.5);
+    const dropX = f.center;
     const childCenters = f.childFams.map(c => c.anchorCenter);
     const barL = Math.min(...childCenters), barR = Math.max(...childCenters);
     CONNECTORS.push({ type: "drop", x: dropX, y1: dropFromY, y2: barY });
@@ -595,7 +812,10 @@ function collectConnectors(f) {
   }
   if (f.spouseId != null && f.anchorX != null && f.spouseX != null) {
     const lx = Math.min(f.anchorX, f.spouseX) + NODE_W, rx = Math.max(f.anchorX, f.spouseX);
-    CONNECTORS.push({ type: "marr", ghost: !!f.spouseGhost, x1: lx, x2: rx, y: f.y + NODE_H / 2 });
+    CONNECTORS.push({
+      type: "marr", ghost: !!f.spouseGhost, ex: isEx(f.anchorId, f.spouseId),
+      x1: lx, x2: rx, y: f.y + NODE_H / 2,
+    });
   }
 }
 function shiftConnector(c, dx) {
@@ -668,6 +888,47 @@ function generationOf(p) {
 }
 
 /* ============================================================
+   BIRTH-YEAR ESTIMATION  (for aligning rows by year across branches)
+   Seed from real birth (or death-70) years, then propagate through
+   parent/child/spouse links so people with no recorded year still land
+   on a sensible row.
+   ============================================================ */
+function estimateYears() {
+  YEAR_EST = new Map();
+  // precompute children once
+  const kids = new Map();
+  for (const p of PEOPLE) {
+    for (const par of [p.fatherId, p.motherId])
+      if (par != null) { if (!kids.has(par)) kids.set(par, []); kids.get(par).push(p.id); }
+  }
+  for (const p of PEOPLE) { const y = birthYear(p); if (y != null) YEAR_EST.set(p.id, y); }
+  for (const p of PEOPLE) {
+    if (!YEAR_EST.has(p.id)) { const dy = deathYear(p); if (dy != null) YEAR_EST.set(p.id, dy - 70); }
+  }
+  for (let pass = 0; pass < 12; pass++) {
+    let changed = false;
+    for (const p of PEOPLE) {
+      if (!YEAR_EST.has(p.id)) continue;
+      const y = YEAR_EST.get(p.id);
+      for (const par of [p.fatherId, p.motherId])
+        if (par != null && !YEAR_EST.has(par)) { YEAR_EST.set(par, y - GEN_YEARS); changed = true; }
+      for (const k of (kids.get(p.id) || []))
+        if (!YEAR_EST.has(k)) { YEAR_EST.set(k, y + GEN_YEARS); changed = true; }
+      for (const s of allPartnersOf(p.id))
+        if (!YEAR_EST.has(s)) { YEAR_EST.set(s, y); changed = true; }
+    }
+    if (!changed) break;
+  }
+  YEAR_MIN = Infinity;
+  for (const y of YEAR_EST.values()) if (y < YEAR_MIN) YEAR_MIN = y;
+  if (!isFinite(YEAR_MIN)) YEAR_MIN = 0;
+}
+// y-pixel for a person's estimated birth year (null if we truly know nothing)
+function yearY(id) {
+  return YEAR_EST.has(id) ? (YEAR_EST.get(id) - YEAR_MIN) * PX_PER_YEAR : null;
+}
+
+/* ============================================================
    RENDER
    ============================================================ */
 const svg = document.getElementById("stage");
@@ -700,7 +961,15 @@ function render() {
   // connectors first (under nodes)
   const gc = el("g");
   for (const c of CONNECTORS) {
-    if (c.type === "marr") gc.appendChild(line(c.x1, c.y, c.x2, c.y, "marr" + (c.ghost ? " ghostlink" : "")));
+    if (c.type === "marr") {
+      const cls = "marr" + (c.ghost ? " ghostlink" : "") + (c.ex ? " exlink" : "");
+      gc.appendChild(line(c.x1, c.y, c.x2, c.y, cls));
+      if (c.ex) {
+        const lbl = text((c.x1 + c.x2) / 2, c.y - 4, "former", "exlabel", 10);
+        lbl.setAttribute("text-anchor", "middle");
+        gc.appendChild(lbl);
+      }
+    }
     else if (c.type === "bar") gc.appendChild(line(c.x1, c.y, c.x2, c.y, "conn"));
     else if (c.type === "drop") gc.appendChild(line(c.x, c.y1, c.x, c.y2, "conn"));
     else if (c.type === "childdrop") gc.appendChild(line(c.x, c.y1, c.x, c.y2, "conn"));
@@ -785,6 +1054,20 @@ function drawNode(p, pos, ghost) {
     }
   }
 
+  // unique-ID tag (top-left) — helps tell apart same/similar names
+  if (!ghost) {
+    const idStr = "#" + (p.personId || p.id);
+    const idt = text(7, 12, fit(idStr, 14), "idtag", 9);
+    idt.setAttribute("text-anchor", "start");
+    g.appendChild(idt);
+    // notes marker (gold dot, bottom-right) when this person has notes
+    if (p.notes) {
+      const dot = text(NODE_W - 7, NODE_H - 6, "●", "notemark", 8);
+      dot.setAttribute("text-anchor", "end");
+      g.appendChild(dot);
+    }
+  }
+
   // selection badge
   if (selA === p.id || selB === p.id) {
     const b = text(NODE_W - 9, 16, selA === p.id ? "A" : "B", "badge", 13);
@@ -796,27 +1079,142 @@ function drawNode(p, pos, ghost) {
   const age = ageOf(p);
   const tip = el("title");
   tip.textContent = displayName(p, true)
+                    + `  (#${p.personId || p.id})`
                     + (birthFull(p) ? ` — born ${birthFull(p)}` : "")
                     + (deathFull(p) ? ` — died ${deathFull(p)}` : "")
                     + (age != null ? (isDeceased(p) ? ` (aged ${age})` : ` (age ${age})`) : "")
                     + (gen ? ` — ${gen.label}` : "")
                     + (p.college ? ` — ${p.college}` : "")
-                    + (ghost ? "  (duplicate — same person also shown in their own family branch)" : "");
+                    + (p.notes ? "  — has notes" : "")
+                    + (ghost ? "  (duplicate — same person also shown in their own family branch)" : "")
+                    + "  · click for details & notes";
   g.appendChild(tip);
 
-  g.addEventListener("click", () => onNodeClick(p.id));
+  g.addEventListener("click", () => openDetail(p.id));
   return g;
 }
 
-function onNodeClick(id) {
-  if (selA === id) { selA = null; }
-  else if (selB === id) { selB = null; }
-  else if (selA == null) { selA = id; }
-  else if (selB == null) { selB = id; }
-  else { selA = id; selB = null; }       // cycle
+// assign this person to relationship slot A or B (from the detail panel)
+function setRole(id, role) {
+  if (role === "A") { if (selB === id) selB = null; selA = id; }
+  else { if (selA === id) selA = null; selB = id; }
   syncSelectsFromState();
-  if (selA != null && selB != null) showRelationship();
-  else { render(); }
+  if (selA != null && selB != null) showRelationship(); else render();
+}
+
+/* ---- person detail / notes panel ---- */
+function detailRow(k, v) {
+  return `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+}
+function openDetail(id) {
+  const p = byId.get(id); if (!p) return;
+  detailId = id;
+  const panel = document.getElementById("detail");
+  const gen = generationOf(p);
+  const nm = id2 => { const q = byId.get(id2); return q ? esc(shortName(q)) + ` (#${q.personId || q.id})` : ""; };
+  const par = [p.fatherId, p.motherId].filter(x => x != null).map(nm);
+  const sp  = p.spouseIds.map(nm);
+  const ex  = p.exSpouseIds.map(nm);
+  const kids = childrenOf(p.id).map(nm);
+  const idLabel = p.personId ? esc(p.personId) : ("#" + p.id);
+
+  const rows = [];
+  rows.push(detailRow("Unique ID", `<span class="pid">${idLabel}</span>`));
+  if (birthFull(p) || deathFull(p)) {
+    let life = birthFull(p) ? ("b. " + esc(birthFull(p))) : "";
+    if (deathFull(p)) life += (life ? " · " : "") + "d. " + esc(deathFull(p));
+    const age = ageOf(p); if (age != null) life += isDeceased(p) ? ` (aged ${age})` : ` (age ${age})`;
+    rows.push(detailRow("Life", life));
+  }
+  if (gen) rows.push(detailRow("Generation", esc(gen.label)));
+  if (p.college) rows.push(detailRow("College", esc(p.college)));
+  if (par.length)  rows.push(detailRow("Parents", par.join(" &amp; ")));
+  if (sp.length)   rows.push(detailRow("Spouse(s)", sp.join(", ")));
+  if (ex.length)   rows.push(detailRow("Former spouse(s)", ex.join(", ")));
+  if (kids.length) rows.push(detailRow("Children", kids.join(", ")));
+
+  panel.querySelector(".body").innerHTML =
+    rows.join("") +
+    `<div class="relbtns">
+       <button id="dUseA">Use as A</button>
+       <button id="dUseB">Use as B</button>
+       <button id="dFocus">Focus on chart</button>
+     </div>
+     <div class="row"><span class="k">Genealogy notes</span>
+       <textarea id="dNotes" placeholder="Add research notes, leads, sources to follow up on…">${esc(p.notes || "")}</textarea>
+       <div class="saverow">
+         <button class="primary" id="dSave">Save notes</button>
+         <span class="savestate" id="dSaveState"></span>
+       </div>
+     </div>`;
+  panel.querySelector("h2").textContent = displayName(p, true);
+  panel.querySelector(".sub").textContent = "ID " + (p.personId || ("#" + p.id));
+
+  document.getElementById("dUseA").onclick = () => setRole(id, "A");
+  document.getElementById("dUseB").onclick = () => setRole(id, "B");
+  document.getElementById("dFocus").onclick = () => focusOnPerson(id);
+  document.getElementById("dSave").onclick = () => {
+    const t = document.getElementById("dNotes").value;
+    saveNotes(id, t);
+  };
+  panel.classList.add("show");
+}
+function closeDetail() {
+  document.getElementById("detail").classList.remove("show");
+  detailId = null;
+}
+function saveNotes(id, text) {
+  const state = document.getElementById("dSaveState");
+  const p = byId.get(id); if (p) p.notes = text;     // reflect immediately (chip marker)
+  // 1) try writing back to the Grist table
+  if (typeof grist !== "undefined" && gristMappings && gristMappings.Notes) {
+    const col = Array.isArray(gristMappings.Notes) ? gristMappings.Notes[0] : gristMappings.Notes;
+    try {
+      Promise.resolve(grist.selectedTable.update({ id, fields: { [col]: text } }))
+        .then(() => { if (state) state.textContent = "Saved to table ✓"; })
+        .catch(() => { writeLocalNote(id, text); if (state) state.textContent = "Saved locally ✓"; render(); });
+      return;
+    } catch (e) { /* fall through to local */ }
+  }
+  // 2) fallback: local storage / in-memory
+  writeLocalNote(id, text);
+  if (state) state.textContent = "Saved locally ✓";
+  render();
+}
+
+/* ---- search: focus + flash a person's chip ---- */
+function focusOnPerson(id) {
+  // make sure the person is actually on screen; lift filters that hide them
+  if (!nodePos.has(id) && !GHOSTS.some(g => g.refId === id)) {
+    const p = byId.get(id);
+    if (BRANCH_SEL && p && norm(p.branch) !== norm(BRANCH_SEL)) {
+      BRANCH_SEL = null;
+      const bsel = document.getElementById("branchSel"); if (bsel) bsel.value = "";
+      render();
+    }
+    if (!nodePos.has(id) && HIDDEN.has(id)) { HIDE_ORPHANS = false; syncToggleUI(); render(); }
+    else if (!nodePos.has(id) && FILTER) { clearBranchFilter(); }
+    else if (!nodePos.has(id)) { return false; }
+  }
+  let pos = nodePos.get(id);
+  if (!pos) { const g = GHOSTS.find(x => x.refId === id); if (g) pos = { x: g.x, y: g.y }; }
+  if (!pos) return false;
+  const r = svg.getBoundingClientRect();
+  // zoom in to a comfortable, readable scale so the person isn't lost in a wide tree
+  const FOCUS_SCALE = 1.2;
+  view.scale = Math.min(4, Math.max(view.scale, FOCUS_SCALE));
+  const cx = pos.x + NODE_W / 2, cy = pos.y + NODE_H / 2;
+  view.tx = (r.width || 1000) / 2 - cx * view.scale;
+  view.ty = (r.height || 600) / 2 - cy * view.scale;
+  applyTransform();
+  const node = svg.querySelector(`.node-g[data-id="${id}"]`);
+  if (node) {
+    node.classList.remove("flash");
+    void node.getBoundingClientRect();   // reflow so the animation restarts
+    node.classList.add("flash");
+    setTimeout(() => node.classList.remove("flash"), 3000);
+  }
+  return true;
 }
 
 /* ---- svg helpers ---- */
@@ -1000,6 +1398,9 @@ function fullRelation(aId, bId) {
   const blood = bloodRelation(aId, bId);
   if (blood) return blood;
 
+  // ex-spouse (explicit ExSpouses takes precedence over the auto co-parent partnering)
+  if (A.exSpouseIds.includes(bId) || B.exSpouseIds.includes(aId))
+    return gTerm(A, "ex-husband", "ex-wife", "ex-spouse");
   // spouse
   if (A.spouseIds.includes(bId)) return gTerm(A, "husband", "wife", "spouse");
 
@@ -1069,7 +1470,7 @@ function populateSelects() {
   const people = PEOPLE.slice().sort((x, y) => shortName(x).localeCompare(shortName(y)));
   const body = people.map(p => {
     const by = birthYear(p);
-    const lbl = esc(displayName(p, false)) + (by != null ? ` (b. ${by})` : "");
+    const lbl = esc(displayName(p, false)) + (by != null ? ` (b. ${by})` : "") + ` · #${esc(String(p.personId || p.id))}`;
     return `<option value="${p.id}">${lbl}</option>`;
   });
   const opts = ['<option value="">— choose —</option>'].concat(body);
@@ -1077,6 +1478,19 @@ function populateSelects() {
   const prevFocus = f.value;
   f.innerHTML = ['<option value="">— choose person —</option>'].concat(body).join("");
   if (prevFocus && byId.has(Number(prevFocus))) f.value = prevFocus;
+
+  // Family-branch (column) select: distinct non-empty Branch values
+  const bsel = document.getElementById("branchSel");
+  if (bsel) {
+    const seen = new Map();   // norm -> original label
+    for (const p of PEOPLE) if (p.branch && !seen.has(norm(p.branch))) seen.set(norm(p.branch), p.branch);
+    const branchOpts = [...seen.values()].sort((x, y) => x.localeCompare(y))
+      .map(v => `<option value="${esc(v)}">${esc(v)}</option>`);
+    bsel.innerHTML = ['<option value="">— all branches —</option>'].concat(branchOpts).join("");
+    bsel.disabled = branchOpts.length === 0;
+    if (BRANCH_SEL && seen.has(norm(BRANCH_SEL))) bsel.value = seen.get(norm(BRANCH_SEL));
+    else { bsel.value = ""; BRANCH_SEL = BRANCH_SEL && seen.has(norm(BRANCH_SEL)) ? BRANCH_SEL : null; }
+  }
   syncSelectsFromState();
 }
 function syncSelectsFromState() {
@@ -1121,22 +1535,44 @@ function descendDepth(rootIds) {
   return depth;
 }
 
+// climb `levels` generations from a starting parent (which is level 1 above the focus).
+// returns the ancestors found at the deepest reachable level (<= levels) plus that level.
+function ancestorsAtLevel(startId, levels) {
+  if (startId == null) return { roots: [], reached: 0 };
+  let frontier = [startId];
+  let reached = 1;
+  for (let lvl = 1; lvl < levels; lvl++) {
+    const next = [];
+    for (const a of frontier) {
+      const p = byId.get(a);
+      if (!p) continue;
+      for (const par of [p.fatherId, p.motherId])
+        if (par != null && !next.includes(par)) next.push(par);
+    }
+    if (!next.length) break;          // can't climb higher; stop at this level
+    frontier = next; reached = lvl + 1;
+  }
+  return { roots: frontier, reached };
+}
+
 function buildBranchFilter(focusId, side) {
   const F = byId.get(focusId);
   if (!F) return { error: "Choose a person to focus on first." };
-  const parentId = (side === "paternal") ? F.fatherId : F.motherId;
+  const up = Math.max(1, branchUp | 0);
+  const down = Math.max(0, branchDown | 0);
   const sideWord = (side === "paternal") ? "paternal" : "maternal";
+  const parentId = (side === "paternal") ? F.fatherId : F.motherId;
   if (parentId == null)
-    return { error: `No ${sideWord === "paternal" ? "father" : "mother"} is recorded for ${shortName(F)}, so the ${sideWord} branch can't be built.` };
-  const parent = byId.get(parentId);
-  let roots = [parent.fatherId, parent.motherId].filter(x => x != null);
-  let fallback = false;
-  if (!roots.length) { roots = [parentId]; fallback = true; }   // grandparents unknown -> use the parent
+    return { error: `No ${side === "paternal" ? "father" : "mother"} is recorded for ${shortName(F)}, so the ${sideWord} branch can't be built.` };
+
+  // walk `up` generations up the chosen side to find the branch root ancestor(s)
+  const { roots, reached } = ancestorsAtLevel(parentId, up);
+  const fallback = reached < up;     // ancestors weren't recorded all the way up
 
   const depth = descendDepth(roots);
   let dF = depth.get(focusId);
-  if (dF == null) dF = fallback ? 1 : 2;
-  const maxGen = dF + 1;                       // include the focus person's children, no deeper
+  if (dF == null) dF = reached;      // focus sits `reached` generations below the roots
+  const maxGen = dF + down;          // include `down` generations below the focus
 
   const descSet = new Set();
   for (const [id, d] of depth) if (d <= maxGen) descSet.add(id);
@@ -1156,7 +1592,7 @@ function buildBranchFilter(focusId, side) {
   return {
     visible, descSet,
     rootIds: roots.filter(r => descSet.has(r)),
-    maxGen, focusId, side, fallback,
+    maxGen, focusId, side, fallback, up, down, reached,
   };
 }
 
@@ -1182,15 +1618,21 @@ function applyBranchFilter() {
   const rootNames = res.rootIds.map(id => shortName(byId.get(id)));
   const sideWord = res.side === "paternal" ? "paternal" : "maternal";
   let rootPhrase;
-  if (res.fallback) rootPhrase = `${esc(rootNames[0] || "the parent")}'s line`;
-  else rootPhrase = rootNames.length === 2
-      ? `${esc(rootNames[0])} &amp; ${esc(rootNames[1])}`
-      : `${esc(rootNames[0] || "the grandparents")}`;
+  if (rootNames.length === 0) rootPhrase = "the furthest recorded ancestors";
+  else if (rootNames.length === 1) rootPhrase = esc(rootNames[0]);
+  else if (rootNames.length === 2) rootPhrase = `${esc(rootNames[0])} &amp; ${esc(rootNames[1])}`;
+  else rootPhrase = `${esc(rootNames[0])} and ${rootNames.length - 1} others`;
+  const upWord = res.reached === 1 ? "parent" : res.reached === 2 ? "grandparents"
+              : res.reached === 3 ? "great-grandparents" : `${res.reached} generations up`;
+  const downWord = res.down === 0 ? `${esc(shortName(F))}'s own generation`
+              : res.down === 1 ? `${esc(shortName(F))}'s children`
+              : res.down === 2 ? `${esc(shortName(F))}'s grandchildren`
+              : `${res.down} generations below ${esc(shortName(F))}`;
   bar.className = "filterbar show";
   bar.innerHTML =
     `<span class="label">${esc(shortName(F))}'s ${sideWord} branch</span>` +
-    ` — descendants of ${rootPhrase}, down to ${esc(shortName(F))}'s children.` +
-    (res.fallback ? ` <em>(grandparents not recorded — using the parent as the branch root.)</em>` : ``);
+    ` — descendants of ${rootPhrase} (${upWord}), down to ${downWord}.` +
+    (res.fallback ? ` <em>(ancestors only recorded ${res.reached} generation${res.reached === 1 ? "" : "s"} up.)</em>` : ``);
   render();
 }
 
@@ -1219,6 +1661,115 @@ function setSide(side) {
   document.getElementById("sideMat").classList.toggle("active", side === "maternal");
   if (FILTER) applyBranchFilter();   // live-update if a filter is already showing
 }
+// configurable generations up / down
+function readBranchDepths() {
+  const u = parseInt(document.getElementById("branchUp").value, 10);
+  const d = parseInt(document.getElementById("branchDown").value, 10);
+  branchUp = isNaN(u) ? branchUp : Math.max(1, u);
+  branchDown = isNaN(d) ? branchDown : Math.max(0, d);
+}
+document.getElementById("branchUp").addEventListener("change", () => { readBranchDepths(); if (FILTER) applyBranchFilter(); });
+document.getElementById("branchDown").addEventListener("change", () => { readBranchDepths(); if (FILTER) applyBranchFilter(); });
+
+// Family-branch (column) filter
+document.getElementById("branchSel").addEventListener("change", e => {
+  BRANCH_SEL = e.target.value || null;
+  render();
+});
+document.getElementById("clearBranchSel").onclick = () => {
+  BRANCH_SEL = null;
+  document.getElementById("branchSel").value = "";
+  render();
+};
+
+// collapse / expand the controls so the tree can be scrolled cleanly
+document.getElementById("toggleControls").onclick = () => {
+  const h = document.querySelector("header");
+  const collapsed = h.classList.toggle("collapsed");
+  document.getElementById("toggleControls").textContent = collapsed ? "Show controls ▼" : "Hide controls ▲";
+  fitView();
+};
+
+/* ============================================================
+   VIEW TOGGLES  (hide unlinked people · row layout)
+   ============================================================ */
+function syncToggleUI() {
+  const ho = document.getElementById("hideOrphans");
+  if (ho) ho.classList.toggle("on", HIDE_ORPHANS);
+  const rg = document.getElementById("rowGen"), ry = document.getElementById("rowYear");
+  if (rg) rg.classList.toggle("active", !ALIGN_YEAR);
+  if (ry) ry.classList.toggle("active", ALIGN_YEAR);
+}
+document.getElementById("hideOrphans").onclick = () => { HIDE_ORPHANS = !HIDE_ORPHANS; syncToggleUI(); render(); };
+document.getElementById("rowGen").onclick  = () => { ALIGN_YEAR = false; syncToggleUI(); render(); };
+document.getElementById("rowYear").onclick = () => { ALIGN_YEAR = true;  syncToggleUI(); render(); };
+document.getElementById("detailClose").onclick = closeDetail;
+
+/* ============================================================
+   NAME SEARCH  (type a name / ID → focus + flash that chip)
+   ============================================================ */
+let searchActive = -1;
+function searchMatches(q) {
+  const n = norm(q);
+  if (!n) return [];
+  return PEOPLE.filter(p => {
+    return norm(displayName(p, true)).includes(n) ||
+           (p.personId && norm(p.personId).includes(n)) ||
+           String(p.id) === n.replace(/^#/, "");
+  }).sort((a, b) => shortName(a).localeCompare(shortName(b))).slice(0, 12);
+}
+function renderSearchResults() {
+  const box = document.getElementById("searchResults");
+  const q = document.getElementById("searchBox").value;
+  const matches = q.trim() ? searchMatches(q) : [];
+  if (!q.trim()) { box.className = "search-results"; box.innerHTML = ""; searchActive = -1; return; }
+  if (!matches.length) {
+    box.className = "search-results show";
+    box.innerHTML = `<div class="none">No one matches “${esc(q)}”.</div>`;
+    searchActive = -1; return;
+  }
+  box.className = "search-results show";
+  box.innerHTML = matches.map((p, i) => {
+    const by = birthYear(p);
+    return `<div class="sr${i === searchActive ? " active" : ""}" data-id="${p.id}">
+      <span>${esc(displayName(p, true))}${by != null ? ` (b. ${by})` : ""}</span>
+      <span class="sid">#${esc(String(p.personId || p.id))}</span></div>`;
+  }).join("");
+  [...box.querySelectorAll(".sr")].forEach(el => {
+    el.addEventListener("mousedown", ev => {     // mousedown beats input blur
+      ev.preventDefault();
+      pickSearch(Number(el.dataset.id));
+    });
+  });
+}
+function pickSearch(id) {
+  const box = document.getElementById("searchResults");
+  box.className = "search-results"; box.innerHTML = "";
+  const ok = focusOnPerson(id);
+  if (!ok) {
+    const F = byId.get(id);
+    const bar = document.getElementById("filterBar");
+    bar.className = "filterbar show";
+    bar.innerHTML = `<span class="label">Search</span> ${esc(F ? shortName(F) : "That person")} isn’t shown in the current view.`;
+  }
+}
+(function setupSearch() {
+  const inp = document.getElementById("searchBox");
+  const box = document.getElementById("searchResults");
+  inp.addEventListener("input", () => { searchActive = -1; renderSearchResults(); });
+  inp.addEventListener("focus", () => { if (inp.value.trim()) renderSearchResults(); });
+  inp.addEventListener("blur", () => { setTimeout(() => { box.className = "search-results"; }, 150); });
+  inp.addEventListener("keydown", e => {
+    const items = [...box.querySelectorAll(".sr")];
+    if (e.key === "ArrowDown") { e.preventDefault(); searchActive = Math.min(items.length - 1, searchActive + 1); renderSearchResults(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); searchActive = Math.max(0, searchActive - 1); renderSearchResults(); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      const pick = items[searchActive] || items[0];
+      if (pick) pickSearch(Number(pick.dataset.id));
+    } else if (e.key === "Escape") { box.className = "search-results"; inp.blur(); }
+  });
+})();
 
 /* ============================================================
    EXPORT
@@ -1244,6 +1795,10 @@ function serializeSvg(scaleUp) {
     .ghost-tag{fill:#5b4a36;font-style:italic;font-family:'Spectral',Georgia,serif}
     .conn{stroke:#7a6648;fill:none;stroke-width:1.4}.marr{stroke:#7c2d2d;stroke-width:1.6}
     .marr.ghostlink{stroke-dasharray:5 4}
+    .marr.exlink{stroke:#9a7b53;stroke-dasharray:2 4}
+    .exlabel{fill:#9a7b53;font-style:italic;font-family:'Spectral',Georgia,serif}
+    .idtag{fill:#5b4a36;opacity:.72;font-family:'Spectral',Georgia,serif}
+    .notemark{fill:#a9854e}
     .badge{font-weight:700}`;
   clone.insertBefore(style, clone.firstChild);
   const bg = document.createElementNS(SVGNS, "rect");
@@ -1286,25 +1841,32 @@ function downloadBlob(blob, name) {
    ============================================================ */
 function loadSample() {
   const rows = [
-    { id: 1, FirstName: "Edmund", LastName: "Hartwell", Gender: "M", Birthday: "1921-03-02", DeathDay: "1998-08-12", College: "Yale" },
-    { id: 2, FirstName: "Margaret", LastName: "Hartwell", MaidenName: "Crane", Gender: "F", Birthday: "1924-07-19", DeathDay: "2009-03-30", College: "Vassar" },
-    { id: 3, FirstName: "Thomas", LastName: "Hartwell", Gender: "M", Birthday: "1948-05-10", College: "Harvard", Father: 1, Mother: 2 },
-    { id: 4, FirstName: "Eleanor", LastName: "Hartwell", MaidenName: "Voss", Gender: "F", Birthday: "1950-11-30", College: "Smith", Spouses: "Thomas Hartwell" },
-    { id: 5, FirstName: "Susan", LastName: "Reyes", MaidenName: "Hartwell", Gender: "F", Birthday: "1951-01-22", College: "Brown", Father: 1, Mother: 2 },
-    { id: 6, FirstName: "Carlos", LastName: "Reyes", Gender: "M", Birthday: "1949-09-04", College: "MIT", Father: 11, Mother: 12, Spouses: "Susan Reyes" },
-    { id: 7, FirstName: "James", LastName: "Hartwell", Gender: "M", Birthday: "1975-02-14", College: "Princeton", Father: 3, Mother: 4 },
-    { id: 8, FirstName: "Olivia", LastName: "Hartwell", Gender: "F", Birthday: "1978-06-08", College: "Stanford", Father: 3, Mother: 4 },
-    { id: 9, FirstName: "Diego", LastName: "Reyes", Gender: "M", Birthday: "1977-12-01", College: "Berkeley", Father: 6, Mother: 5 },
-    { id: 10, FirstName: "Mia", LastName: "Hartwell", Gender: "F", Birthday: "2005-04-17", Father: 7 },
+    { id: 1, FirstName: "Edmund", LastName: "Hartwell", Gender: "M", Birthday: "1921-03-02", DeathDay: "1998-08-12", College: "Yale", PersonID: "H-001", Branch: "Hartwell", Notes: "DAR lead: confirm regiment service record before citing." },
+    { id: 2, FirstName: "Margaret", LastName: "Hartwell", MaidenName: "Crane", Gender: "F", Birthday: "1924-07-19", DeathDay: "2009-03-30", College: "Vassar", PersonID: "H-002", Branch: "Hartwell" },
+    { id: 3, FirstName: "Thomas", LastName: "Hartwell", Gender: "M", Birthday: "1948-05-10", College: "Harvard", Father: 1, Mother: 2, PersonID: "H-003", Branch: "Hartwell" },
+    { id: 4, FirstName: "Eleanor", LastName: "Hartwell", MaidenName: "Voss", Gender: "F", Birthday: "1950-11-30", College: "Smith", Spouses: "Thomas Hartwell", Branch: "Hartwell" },
+    { id: 5, FirstName: "Susan", LastName: "Reyes", MaidenName: "Hartwell", Gender: "F", Birthday: "1951-01-22", College: "Brown", Father: 1, Mother: 2, Branch: "Hartwell" },
+    { id: 6, FirstName: "Carlos", LastName: "Reyes", Gender: "M", Birthday: "1949-09-04", College: "MIT", Father: 11, Mother: 12, Spouses: "Susan Reyes", Branch: "Reyes" },
+    { id: 7, FirstName: "James", LastName: "Hartwell", Gender: "M", Birthday: "1975-02-14", College: "Princeton", Father: 3, Mother: 4, Branch: "Hartwell" },
+    { id: 8, FirstName: "Olivia", LastName: "Hartwell", Gender: "F", Birthday: "1978-06-08", College: "Stanford", Father: 3, Mother: 4, Branch: "Hartwell" },
+    { id: 9, FirstName: "Diego", LastName: "Reyes", Gender: "M", Birthday: "1977-12-01", College: "Berkeley", Father: 6, Mother: 5, Branch: "Reyes" },
+    { id: 10, FirstName: "Mia", LastName: "Hartwell", Gender: "F", Birthday: "2005-04-17", Father: 7, Branch: "Hartwell" },
     // A second blood line. Carlos (id 6) is Susan's husband AND a child of this line,
     // so his marriage bridges two trees — the widget keeps both connected with a duplicate node.
-    { id: 11, FirstName: "Rafael", LastName: "Reyes", Gender: "M", Birthday: "1923-06-15", DeathDay: "2001-11-05", College: "Columbia" },
-    { id: 12, FirstName: "Beatriz", LastName: "Reyes", MaidenName: "Castillo", Gender: "F", Birthday: "1926-02-09", Spouses: "Rafael Reyes" },
-    { id: 13, FirstName: "Lucia", LastName: "Vance", MaidenName: "Reyes", Gender: "F", Birthday: "1953-08-21", College: "Cornell", Father: 11, Mother: 12 },
-    { id: 14, FirstName: "Mateo", LastName: "Vance", Gender: "M", Birthday: "1951-04-03", Spouses: "Lucia Vance" },
-    { id: 15, FirstName: "Sofia", LastName: "Vance", Gender: "F", Birthday: "1981-10-12", College: "NYU", Father: 14, Mother: 13 },
+    { id: 11, FirstName: "Rafael", LastName: "Reyes", Gender: "M", Birthday: "1923-06-15", DeathDay: "2001-11-05", College: "Columbia", Branch: "Reyes" },
+    { id: 12, FirstName: "Beatriz", LastName: "Reyes", MaidenName: "Castillo", Gender: "F", Birthday: "1926-02-09", Spouses: "Rafael Reyes", Branch: "Reyes" },
+    { id: 13, FirstName: "Lucia", LastName: "Vance", MaidenName: "Reyes", Gender: "F", Birthday: "1953-08-21", College: "Cornell", Father: 11, Mother: 12, Branch: "Reyes" },
+    { id: 14, FirstName: "Mateo", LastName: "Vance", Gender: "M", Birthday: "1951-04-03", Spouses: "Lucia Vance", Branch: "Vance" },
+    { id: 15, FirstName: "Sofia", LastName: "Vance", Gender: "F", Birthday: "1981-10-12", College: "NYU", Father: 14, Mother: 13, Branch: "Vance" },
+    // A divorced couple with a child — shows the dotted "former" marriage line.
+    { id: 16, FirstName: "Karl", LastName: "Lund", Gender: "M", Birthday: "1955-04-02", PersonID: "L-1", ExSpouses: "Greta Lund", Branch: "Lund" },
+    { id: 17, FirstName: "Greta", LastName: "Lund", MaidenName: "Sorensen", Gender: "F", Birthday: "1957-09-19", PersonID: "L-2", Branch: "Lund" },
+    { id: 18, FirstName: "Pia", LastName: "Lund", Gender: "F", Birthday: "1986-06-11", Father: 16, Mother: 17, PersonID: "L-3", Branch: "Lund" },
+    // An "orphan" — recorded, but linked to no one. Toggle "Hide unlinked" to drop them.
+    { id: 19, FirstName: "Quentin", LastName: "Webb", Gender: "M", Birthday: "1990-01-05", PersonID: "W-1" },
   ];
   buildModel(rows);
+  syncToggleUI();
   render();
 }
 
